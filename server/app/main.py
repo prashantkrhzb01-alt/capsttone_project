@@ -17,6 +17,7 @@ from fastapi import (
     File,
 )
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi import FastAPI, Depends, HTTPException, status, Query, BackgroundTasks
@@ -114,6 +115,16 @@ app = FastAPI(
     description="API for managing parlour pre-orders and complaints",
     version="1.0.0"
 )
+# Serve frontend files from the static folder
+app.mount(
+    "/static",
+    StaticFiles(directory="static"),
+    name="static"
+)
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse("static/index.html")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
