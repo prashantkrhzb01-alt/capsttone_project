@@ -120,28 +120,47 @@ def load(seed_dir):
         ])
         db.flush()
 
-        # 6. Load complaints
-        # These are temporary values until Part D implements triage.
+        
+        # 6. Load complaints using offline AI triage
+        from .triage import triage_complaint
+        import mock_desk_ai
+
         rows = read_csv(seed_dir, "complaints.csv")
 
-        db.add_all([
-            models.Complaint(
-                id=int(row["id"]),
-                customer_id=int(row["customer_id"]),
-                parlour_id=int(row["parlour_id"]),
-                text=row["text"],
-                true_category=row["true_category"],
-                true_priority=row["true_priority"],
-                created_on=date.fromisoformat(row["created_on"]),
-                category="other",
-                priority="P3",
-                sentiment="neutral",
-                summary="Pending triage",
-                needs_review=False,
-                embedding=json.dumps([])
+        complaints = []
+
+        for row in rows:
+            complaint_text = row["text"]
+
+            # Run the same triage pipeline used by POST /complaints.
+            triage_result = triage_complaint(complaint_text)
+
+            # Generate the complaint embedding.
+            embedding = mock_desk_ai.mock_embed(
+                complaint_text
             )
-            for row in rows
-        ])
+
+            complaints.append(
+                models.Complaint(
+                    id=int(row["id"]),
+                    customer_id=int(row["customer_id"]),
+                    parlour_id=int(row["parlour_id"]),
+                    text=complaint_text,
+                    true_category=row["true_category"],
+                    true_priority=row["true_priority"],
+                    created_on=date.fromisoformat(row["created_on"]),
+                    category=triage_result["category"],
+                    priority=triage_result["priority"],
+                    sentiment=triage_result["sentiment"],
+                    summary=triage_result["summary"],
+                    needs_review=triage_result["needs_review"],
+                    embedding=json.dumps(embedding)
+                )
+            )
+
+        db.add_all(complaints)
+        db.flush()
+
 
         # Save all records
         db.commit()
