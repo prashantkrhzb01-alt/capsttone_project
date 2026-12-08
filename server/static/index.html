@@ -8,50 +8,51 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<!-- Login Section -->
+<main id="login-card" class="login-container">
+    <section class="login-card">
+        <h1>Amul Parlour</h1>
+        <p class="subtitle">Pre-Order Desk</p>
 
-    <main class="login-container">
-        <section class="login-card">
-            <h1>Amul Parlour</h1>
-            <p class="subtitle">Pre-Order Desk</p>
+        <h2>Welcome Back</h2>
+        <p>Login to continue</p>
 
-            <h2>Welcome Back</h2>
-            <p>Login to continue</p>
+        <form id="login-form">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
 
-            <form id="loginForm">
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
 
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    required
-                >
+            <button type="submit" id="loginBtn">
+                Login
+            </button>
 
-                <button type="submit" id="loginBtn">
-                    Login
-                </button>
+            <p id="message" role="alert"></p>
+        </form>
+    </section>
+</main>
 
-                <p id="loginMessage" role="alert"></p>
-            </form>
-        </section>
-    </main>
     
 <!-- Admin Dashboard -->
-<section id="dashboard" class="dashboard" style="display: none;">
+<section id="app" class="dashboard" style="display: none;">
 
     <!-- Dashboard Header -->
     <header class="dashboard-header">
         <h1>Amul Parlour</h1>
         <div>
-            <span id="adminName">Admin</span>
-            <button id="logoutBtn">Logout</button>
+            <span id="who"></span>
+            <button id="logout">Logout</button>
         </div>
     </header>
 
@@ -93,7 +94,7 @@
             </button>
 
             <!-- Orders Message -->
-            <p id="ordersMessage"></p>
+            <p id="orders-status"></p>
 
             <!-- Orders Table -->
             <div class="table-container">
@@ -111,7 +112,7 @@
                         </tr>
                     </thead>
 
-                    <tbody id="ordersTableBody">
+                    <tbody id="orders-body">
                         <tr>
                             <td colspan="7">Click Load Orders to view orders.</td>
                         </tr>
@@ -125,7 +126,7 @@
 
        
 <!-- Complaint Management Section -->
-<section class="dashboard-section">
+<section id="manager-tools" class="dashboard-section" style="display: none;">
 
     <h3>Complaint Management</h3>
     <p>Review and manage customer complaints.</p>
@@ -202,6 +203,40 @@
 
 
 </section>
+
+<!-- Customer Complaint Submission -->
+<section id="complaint-card" class="dashboard-section" style="display: none;">
+
+    <h3>Submit a Complaint</h3>
+    <p>Tell us about your experience at the parlour.</p>
+
+    <form id="complaint-form">
+
+        <label for="complaint-parlour">Parlour ID</label>
+        <input
+            type="number"
+            id="complaint-parlour"
+            min="1"
+            placeholder="Enter parlour ID"
+            required
+        >
+
+        <label for="complaint-text">Complaint Description</label>
+        <textarea
+            id="complaint-text"
+            minlength="10"
+            maxlength="500"
+            placeholder="Describe your complaint..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Complaint</button>
+
+        <p id="complaint-result" role="alert"></p>
+
+    </form>
+</section>
+
 
 
     </main>

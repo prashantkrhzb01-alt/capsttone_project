@@ -125,6 +125,11 @@ app.mount(
 def login_page():
     return FileResponse("static/index.html")
 
+
+@app.get("/console/", include_in_schema=False)
+def console_page():
+    return FileResponse("static/index.html")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
