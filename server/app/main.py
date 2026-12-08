@@ -115,20 +115,25 @@ app = FastAPI(
     description="API for managing parlour pre-orders and complaints",
     version="1.0.0"
 )
-# Serve frontend files from the static folder
+# Get the project and client folder paths
+SERVER_DIR = Path(__file__).resolve().parent.parent
+CLIENT_DIR = SERVER_DIR.parent / "client"
+
+# Serve frontend files from the client folder
 app.mount(
     "/static",
-    StaticFiles(directory="static"),
+    StaticFiles(directory=CLIENT_DIR),
     name="static"
 )
+
 @app.get("/login", include_in_schema=False)
 def login_page():
-    return FileResponse("static/index.html")
+    return FileResponse(CLIENT_DIR / "index.html")
 
 
 @app.get("/console/", include_in_schema=False)
 def console_page():
-    return FileResponse("static/index.html")
+    return FileResponse(CLIENT_DIR / "index.html")
 
 app.add_middleware(
     CORSMiddleware,
